@@ -8,16 +8,25 @@ function calculateKDA(kills, deaths, assists) {
         return "AFK Player";
     }
 
-    return ((kills + assists) / deaths).toFixed(2);
+    let result = (kills + assists) / deaths;
+
+    return result.toFixed(2);
 }
 
-function keyWordChecker(keyword) {
+function keyWordChecker() {
+    console.log("Do you wish to continue?");
+    let keyword = prompt("Enter Y/N: ").trim().toLowerCase();
+
     if (keyword === "y" || keyword === "yes") {
         loop();
+    } else if (keyword !== "n" && keyword !== "no") {
+        console.log("Error. Try again.");
+        keyWordChecker();
     } else {
         return;
     }
 }
+
 function loop() {
     let inputKills = Number(prompt("Enter kills score:"));
     let inputDeaths = Number(prompt("Enter deaths score:"));
@@ -26,11 +35,7 @@ function loop() {
     let functionResult = calculateKDA(inputKills, inputDeaths, inputAssists);
     console.log(functionResult);
 
-    console.log("Do you wish to continue?");
-    let inputKeyword = prompt("Y/N").trim().toLowerCase();
-
-    keyWordChecker(inputKeyword);
+    keyWordChecker();
 }
-
 
 loop();
