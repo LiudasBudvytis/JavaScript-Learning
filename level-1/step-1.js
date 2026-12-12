@@ -1,1 +1,1 @@
-console.log("goodbye world");
+console.log("Hello, world!");
